@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guess the Number</title>
+  <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      background: #eef4ff;
+      color: #18243c;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    main {
+      max-width: 30rem;
+      margin: 5vh auto 0;
+      padding: 1.5rem;
+      border: 1px solid #cbd7ed;
+      border-radius: 1rem;
+      background: white;
+    }
+    h1 { margin: 0; line-height: 1.2; }
+    label { display: block; margin-bottom: 0.4rem; }
+    input, button {
+      font: inherit;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid #576a8b;
+      border-radius: 0.4rem;
+    }
+    input { width: 4rem; }
+    button { background: #244eab; color: white; }
+    button:disabled { opacity: 0.65; }
+    #result { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Guess the Number</h1>
+    <p>Find the secret number between 1 and 10.</p>
+    <form id="guess-form">
+      <fieldset id="controls" disabled style="border: 0; padding: 0; margin: 0">
+        <label for="guess">Your guess</label>
+        <input id="guess" type="number" min="1" max="10" step="1" required>
+        <button id="submit-guess" type="submit">Guess</button>
+        <button id="play-again" type="button" hidden>Play again</button>
+      </fieldset>
+    </form>
+    <p id="result" role="status">Loading Python…</p>
+    <noscript>Enable JavaScript to load the browser’s Python runtime.</noscript>
+  </main>
+  <script type="py" src="./game.py"></script>
+</body>
+</html>
